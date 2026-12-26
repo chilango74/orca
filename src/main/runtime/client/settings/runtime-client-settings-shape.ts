@@ -111,7 +111,10 @@ export type RuntimeClientSettings = Pick<
 } & ReportedHostOwnedSettings
 
 export function projectRuntimeClientSettingsDefaults(
-  settings: Parameters<typeof hostNativeChatDefaults>[0] & Partial<GlobalSettings>,
+  settings: Parameters<typeof hostNativeChatDefaults>[0] &
+    Parameters<typeof projectHostChatNamingSettings>[0] &
+    Partial<Pick<GlobalSettings, 'localWindowsRuntimeDefault' | 'botsEnabled'>> &
+    Partial<Pick<GlobalSettings, 'hostSettingOverrides' | 'workspaceLineagePolicy'>>,
   isHeadless: boolean
 ): Pick<
   RuntimeClientSettings,

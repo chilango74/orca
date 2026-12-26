@@ -21,14 +21,6 @@ import type {
 import { isProcessRunning } from '../connection/runtime-pid-liveness'
 import { runtimeAccessDeniedError } from '../connection/runtime-access-denied'
 
-export function projectWorkspaceLineagePolicy(status: RuntimeStatus) {
-  const policy = status.workspaceLineagePolicy
-  return status.capabilities?.includes(WORKSPACE_LINEAGE_POLICY_RUNTIME_CAPABILITY) &&
-    (policy === 'any-project' || policy === 'same-project')
-    ? { workspaceLineagePolicy: policy }
-    : {}
-}
-
 export async function getCliStatus(
   userDataPath: string
 ): Promise<RuntimeRpcSuccess<CliStatusResult>> {
@@ -170,4 +162,12 @@ function buildCliStatusResponse(result: CliStatusResult): RuntimeRpcSuccess<CliS
       runtimeId: result.runtime.runtimeId ?? 'none'
     }
   }
+}
+
+export function projectWorkspaceLineagePolicy(status: RuntimeStatus) {
+  const policy = status.workspaceLineagePolicy
+  return status.capabilities?.includes(WORKSPACE_LINEAGE_POLICY_RUNTIME_CAPABILITY) &&
+    (policy === 'any-project' || policy === 'same-project')
+    ? { workspaceLineagePolicy: policy }
+    : {}
 }

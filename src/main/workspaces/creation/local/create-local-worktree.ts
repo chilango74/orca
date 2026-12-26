@@ -100,7 +100,7 @@ async function performLocalWorktreeCreate(
   let { args } = request
   const restricted = store.getSettings().workspaceLineagePolicy === 'same-project'
   const resolveParent = () =>
-    runtime.resolveLineageForWorktreeCreate(
+    runtime.parts.projects.resolveLineageForWorktreeCreate(
       {
         parentWorkspace: args.parentWorkspace,
         parentWorkspaceOrigin: 'manual',
@@ -119,13 +119,13 @@ async function performLocalWorktreeCreate(
     await assertCreatableCrossStoreParent(runtime, args.crossStoreParent)
   }
   // A task id in the note names the parent here, as it does for every other create path.
-  let noteLineage =
-    policyLineage ??
-    (args.comment && !args.parentWorkspace && !args.crossStoreParent
-      ? await runtime
+  const resolveNoteLineage = async () =>
+    args.comment && !args.parentWorkspace && !args.crossStoreParent
+      ? await runtime.parts.projects
           .resolveLineageForWorktreeCreate({ comment: args.comment }, repo)
           .catch(() => undefined)
-      : undefined)
+      : undefined
+  let noteLineage = policyLineage ?? (args.comment ? await resolveNoteLineage() : undefined)
   const create = openLocalWorktreeCreate(request)
 
   const { username, branchSettings, chosenBase, taskFolderWorkspaceRoot } =

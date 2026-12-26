@@ -146,7 +146,7 @@ export function registerWorktreeCreateHandlers(
               // Folder creation registers metadata; its setup prep checks ownership itself.
               if (store.getSettings().workspaceLineagePolicy === 'same-project') {
                 const resolution = rootOnlyFolderLineage(
-                  await runtime.resolveLineageForWorktreeCreate(
+                  await runtime.parts.projects.resolveLineageForWorktreeCreate(
                     {
                       parentWorkspace: createArgs.parentWorkspace,
                       parentWorkspaceOrigin: 'manual',

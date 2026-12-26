@@ -182,7 +182,7 @@ describe('project-scoped persisted lineage', () => {
     const store = createStore()
     const runtime = new OrcaRuntimeService(store)
     const create = (lineage?: RuntimeManagedWorktreeCreateArgs['lineage']) =>
-      runtime.createManagedWorktree({
+      runtime.parts.workspaceCreation.createManagedWorktree({
         repoSelector: 'id:repo-a',
         name: 'child',
         comment: 'operator note',
@@ -361,7 +361,7 @@ describe('project-scoped persisted lineage', () => {
         store.updateSettings({ workspaceLineagePolicy: 'any-project' })
       }
       const { worktree } = await create()
-      const resolution = await runtime.resolveLineageForWorktreeCreate(
+      const resolution = await runtime.parts.projects.resolveLineageForWorktreeCreate(
         { parentWorkspace, parentWorkspaceOrigin: 'manual' },
         store.getRepo('repo-a')
       )

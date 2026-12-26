@@ -13,6 +13,7 @@ import {
 } from '../../shared/orchestration/orchestration-rpc-contract'
 import type { PairedRuntimeConnection } from '../../shared/remote-runtime/pairing/paired-runtime-connection'
 import { getDefaultUserDataPath } from './profile/metadata'
+import { getCliStatus } from './status/status'
 import * as cliStatus from './status/status'
 import { projectRemoteAppStatus } from '../../shared/remote-runtime/session-graph/cli-app-status-projection'
 import { RuntimeRestartWait } from './connection/runtime-restart-wait'
@@ -260,7 +261,7 @@ export class RuntimeClient {
         _meta: response._meta
       }
     }
-    return cliStatus.getCliStatus(this.userDataPath)
+    return getCliStatus(this.userDataPath)
   }
 
   async getOfflineRuntimeAdmission(): Promise<cliStatus.OfflineRuntimeAdmission> {

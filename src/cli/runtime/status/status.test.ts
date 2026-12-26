@@ -84,7 +84,7 @@ it.skipIf(process.platform === 'win32')(
           runtimeId,
           pid: process.pid,
           authToken: randomUUID(),
-          startedAt: Date.now(),
+          startedAt: 1_700_000_000_000,
           transport: { kind: 'unix', endpoint }
         })
       )
